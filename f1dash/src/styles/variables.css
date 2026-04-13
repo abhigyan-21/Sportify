@@ -1,0 +1,19 @@
+:root {
+  /* F1 Official Palette */
+  --f1-red: #E10600;
+  --f1-dark: #15151E;
+  --f1-gray: #38383F;
+  --f1-light: #F3F3F3;
+  
+  /* Layout Colors */
+  --bg-main: #0B0B14;
+  --sidebar-width: 256px;
+  
+  /* Typography */
+  --font-f1: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Borders & Shadows */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-active: rgba(225, 6, 0, 0.5);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+}

@@ -10,17 +10,14 @@ import {
 } from 'lucide-react';
 import { getCalendar } from '../api/api';
 
+import '../styles/Sidebar.css';
+
 const SidebarItem = ({ to, icon: Icon, label }) => (
   <NavLink
     to={to}
-    className={({ isActive }) => `
-      flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 group
-      ${isActive
-        ? 'bg-f1-red text-white shadow-lg shadow-f1-red/20'
-        : 'hover:bg-white/5 text-white/60 hover:text-white'}
-    `}
+    className={({ isActive }) => `sidebar-item ${isActive ? 'active' : 'inactive'}`}
   >
-    <Icon className="w-5 h-5" />
+    <Icon className="sidebar-item-icon" />
     <span className="font-medium">{label}</span>
   </NavLink>
 );
@@ -56,17 +53,17 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 bg-f1-dark border-r border-white/5 flex flex-col z-50">
-      <div className="p-6 flex items-center gap-3">
-        <div className="w-8 h-8 bg-f1-red rounded flex items-center justify-center font-black italic text-lg shadow-inner">
+    <aside className="sidebar-container">
+      <div className="sidebar-logo">
+        <div className="sidebar-logo-icon">
           F1
         </div>
-        <h1 className="text-xl font-black italic tracking-tighter uppercase">
+        <h1 className="sidebar-logo-text">
           Analytics
         </h1>
       </div>
 
-      <nav className="flex-1 px-4 py-4 space-y-2">
+      <nav className="sidebar-nav">
         <SidebarItem to="/" icon={LayoutDashboard} label="Dashboard" />
         <SidebarItem to="/live" icon={Activity} label="Live Race" />
         <SidebarItem to="/standings" icon={Users} label="Standings" />
@@ -74,19 +71,19 @@ const Sidebar = () => {
         <SidebarItem to="/calendar" icon={CalendarIcon} label="Calendar" />
       </nav>
 
-      <div className="p-4 mt-auto">
-        <div className="bg-white/5 rounded-xl p-4 border border-white/5">
-          <div className="flex items-center gap-2 mb-2 text-f1-red">
+      <div className="sidebar-footer">
+        <div className="next-gp-card">
+          <div className="next-gp-header">
             <Flag className="w-4 h-4 fill-current" />
-            <span className="text-[10px] font-bold uppercase tracking-widest">Next GP</span>
+            <span className="next-gp-label">Next GP</span>
           </div>
           {nextRace ? (
             <>
-              <p className="text-sm font-bold mb-1 truncate" title={nextRace.name}>{nextRace.name}</p>
-              <p className="text-[10px] text-white/40 uppercase font-mono">{formatRaceWeekend(nextRace.date)}</p>
+              <p className="next-gp-name" title={nextRace.name}>{nextRace.name}</p>
+              <p className="next-gp-date">{formatRaceWeekend(nextRace.date)}</p>
             </>
           ) : (
-            <p className="text-sm font-bold mb-1 text-white/40">Loading...</p>
+            <p className="next-gp-name" style={{ opacity: 0.4 }}>Loading...</p>
           )}
         </div>
       </div>

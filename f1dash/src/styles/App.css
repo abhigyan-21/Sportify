@@ -1,0 +1,12 @@
+.app-container {
+  display: flex;
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  color: #FFFFFF;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 2rem; /* 32px */
+}

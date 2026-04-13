@@ -10,6 +10,8 @@ import {
   Flag
 } from 'lucide-react';
 
+import '../styles/Calendar.css';
+
 const CalendarPage = () => {
   const [calendar, setCalendar] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,41 +39,38 @@ const CalendarPage = () => {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="dashboard-container">
       <header>
-        <h2 className="text-3xl font-black italic uppercase tracking-tight">Race Calendar</h2>
-        <p className="text-white/40 text-sm font-medium uppercase italic tracking-wider">Official F1 2026 Event Schedule</p>
+        <h2 className="dashboard-title">Race Calendar</h2>
+        <p className="dashboard-subtitle uppercase tracking-wider italic">Official F1 2026 Event Schedule</p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="calendar-grid">
         {calendar.map((race, i) => (
-          <div key={i} className="f1-card group">
-            <div className="h-2 bg-f1-red scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-            <div className="p-6">
-              <div className="flex justify-between items-start mb-4">
-                <div className="flex flex-col">
-                  <span className="text-f1-red text-[10px] font-black uppercase tracking-[0.2em] mb-1 italic">ROUND {race.round}</span>
-                  <h3 className="text-xl font-black italic uppercase italic leading-none">{race.name}</h3>
+          <div key={i} className="f1-card calendar-card group">
+            <div className="calendar-card-accent"></div>
+            <div className="calendar-card-content">
+              <div className="calendar-card-header">
+                <div>
+                  <p className="calendar-round-label">ROUND {race.round}</p>
+                  <h3 className="calendar-race-name">{race.name}</h3>
                 </div>
-                <div className={`f1-badge ${race.status === 'completed' ? 'bg-white/10 text-white/40' : 'bg-f1-red text-white'}`}>
+                <div className={`f1-badge ${race.status === 'completed' ? 'badge-completed' : 'badge-upcoming'}`}
+                     style={race.status === 'completed' ? { backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' } : { backgroundColor: 'var(--f1-red)', color: 'white' }}>
                   {race.status}
                 </div>
               </div>
               
-              <div className="space-y-3 pt-4 border-t border-white/5">
-                <div className="flex items-center gap-3 text-white/60">
+              <div className="calendar-info-section">
+                <div className="calendar-info-row">
                   <MapPin className="w-4 h-4 text-f1-red" />
-                  <span className="text-xs font-bold uppercase tracking-tight">{race.location}</span>
+                  <span className="calendar-info-text">{race.location}</span>
                 </div>
-                <div className="flex items-center gap-3 text-white/60">
+                <div className="calendar-info-row">
                   <Clock className="w-4 h-4 text-f1-red" />
-                  <span className="text-xs font-bold uppercase tracking-tight font-mono">{race.date}</span>
+                  <span className="calendar-info-text" style={{ fontFamily: 'monospace' }}>{race.date}</span>
                 </div>
               </div>
-              
-              <button className="w-full mt-6 py-3 bg-white/5 hover:bg-f1-red transition-all group-hover:bg-f1-red rounded text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2">
-                Session Details <ChevronRight className="w-3 h-3" />
-              </button>
             </div>
           </div>
         ))}

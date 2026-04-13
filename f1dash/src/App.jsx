@@ -8,12 +8,14 @@ import CalendarPage from './pages/Calendar';
 
 import Comparison from './pages/Comparison';
 
+import './styles/App.css';
+
 function App() {
   return (
     <Router>
-      <div className="flex bg-[#0B0B14] min-h-screen text-white font-f1">
+      <div className="app-container">
         <Sidebar />
-        <main className="flex-1 ml-64 p-8">
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/live" element={<LiveRace />} />

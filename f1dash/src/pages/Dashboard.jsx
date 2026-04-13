@@ -10,6 +10,8 @@ import {
   Activity
 } from 'lucide-react';
 
+import '../styles/Dashboard.css';
+
 const Dashboard = () => {
   const [calendar, setCalendar] = useState([]);
   const [nextRace, setNextRace] = useState(null);
@@ -28,7 +30,6 @@ const Dashboard = () => {
         const upcoming = calRes.data[upcomingIdx];
         setNextRace(upcoming || calRes.data[0]);
         
-        // Let's show upcoming races in the calendar list, plus maybe some recent ones or just start from upcoming
         const startIdx = upcomingIdx >= 0 ? Math.max(0, upcomingIdx - 1) : 0;
         setCalendar(calRes.data.slice(startIdx, startIdx + 5));
         
@@ -60,76 +61,77 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <header className="flex justify-between items-end">
+    <div className="dashboard-container">
+      <header className="dashboard-header">
         <div>
-          <h2 className="text-3xl font-black italic uppercase tracking-tight">Dashboard</h2>
-          <p className="text-white/40 text-sm font-medium">F1 2026 Season Statistics & Analytics</p>
+          <h2 className="dashboard-title">Dashboard</h2>
+          <p className="dashboard-subtitle">F1 2026 Season Statistics & Analytics</p>
         </div>
-        <div className="bg-f1-red/10 border border-f1-red/20 px-4 py-2 rounded-lg flex items-center gap-3">
+        <div className="system-status">
           <Activity className="w-4 h-4 text-f1-red" />
-          <span className="text-xs font-bold uppercase tracking-widest text-f1-red italic">System Online</span>
+          <span className="system-status-text">System Online</span>
         </div>
       </header>
 
       {/* Hero Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="f1-card p-6 relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+      <div className="stats-grid">
+        <div className="f1-card stat-card relative overflow-hidden group">
+          <div className="stat-card-icon-bg">
             <Trophy className="w-16 h-16" />
           </div>
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Championship Leader</p>
-          <h3 className="text-2xl font-black italic uppercase truncate">{standings[0]?.name || "N/A"}</h3>
-          <div className="mt-4 flex items-end gap-2">
-            <span className="text-3xl font-black text-f1-red italic">{standings[0]?.points || 0}</span>
-            <span className="text-xs text-white/40 mb-1 font-bold uppercase italic">Points</span>
+          <p className="stat-label">Championship Leader</p>
+          <h3 className="stat-value-title">{standings[0]?.name || "N/A"}</h3>
+          <div className="stat-value-container">
+            <span className="stat-value-large">{standings[0]?.points || 0}</span>
+            <span className="stat-value-unit">Points</span>
           </div>
         </div>
 
-        <div className="f1-card p-6 relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+        <div className="f1-card stat-card relative overflow-hidden group">
+          <div className="stat-card-icon-bg">
             <Timer className="w-16 h-16" />
           </div>
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Upcoming Grand Prix</p>
-          <h3 className="text-2xl font-black italic uppercase truncate">{nextRace?.name || "N/A"}</h3>
-          <div className="mt-4 flex items-center gap-2 text-f1-red">
+          <p className="stat-label">Upcoming Grand Prix</p>
+          <h3 className="stat-value-title">{nextRace?.name || "N/A"}</h3>
+          <div className="stat-value-container" style={{ color: 'var(--f1-red)', gap: '0.5rem', alignItems: 'center' }}>
             <TrendingUp className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase italic tracking-widest">{calculateDaysUntil(nextRace?.date)}</span>
+            <span className="stat-value-unit" style={{ color: 'var(--f1-red)', marginBottom: 0 }}>{calculateDaysUntil(nextRace?.date)}</span>
           </div>
         </div>
 
-        <div className="f1-card p-6 relative overflow-hidden group bg-gradient-to-br from-f1-dark to-[#1a1a24]">
-          <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:scale-110 transition-transform text-f1-red">
+        <div className="f1-card stat-card relative overflow-hidden group">
+          <div className="stat-card-icon-bg" style={{ opacity: 0.2, color: 'var(--f1-red)' }}>
             <MapPin className="w-16 h-16" />
           </div>
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Track Venue</p>
-          <h3 className="text-2xl font-black italic uppercase truncate">{nextRace?.location?.split(',')[0] || "N/A"}</h3>
-          <div className="mt-4 flex items-center gap-2">
-            <span className="text-xs text-white/40 font-bold uppercase">{nextRace?.location?.split(',')[1]?.trim() || ""}</span>
+          <p className="stat-label">Track Venue</p>
+          <h3 className="stat-value-title">{nextRace?.location?.split(',')[0] || "N/A"}</h3>
+          <div className="stat-value-container">
+            <span className="stat-value-unit">{nextRace?.location?.split(',')[1]?.trim() || ""}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+      <div className="layout-grid">
         {/* Race Schedule */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-l-4 border-f1-red pl-4">
-            <h4 className="text-lg font-black italic uppercase italic">Upcoming Calendar</h4>
+        <section className="section-container">
+          <div className="section-header">
+            <h4 className="section-title">Upcoming Calendar</h4>
           </div>
-          <div className="space-y-3">
+          <div className="race-list">
             {calendar.map((race, i) => (
-              <div key={i} className="f1-card p-4 flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-white/5 rounded flex flex-col items-center justify-center border border-white/5">
-                    <span className="text-[10px] font-bold text-white/40 uppercase font-mono">{race.date.split('-')[1]}</span>
-                    <span className="text-sm font-black italic">{race.date.split('-')[2]}</span>
+              <div key={i} className="f1-card race-item">
+                <div className="race-info">
+                  <div className="race-date-box">
+                    <span className="race-month">{race.date.split('-')[1]}</span>
+                    <span className="race-day">{race.date.split('-')[2]}</span>
                   </div>
                   <div>
-                    <p className="text-sm font-bold uppercase italic">{race.name}</p>
-                    <p className="text-[10px] text-white/40 uppercase tracking-widest">{race.location}</p>
+                    <p className="race-name-text">{race.name}</p>
+                    <p className="race-location-text">{race.location}</p>
                   </div>
                 </div>
-                <div className={`f1-badge ${race.status === 'completed' ? 'bg-white/10 text-white/40' : 'bg-f1-red text-white animate-pulse'}`}>
+                <div className={`f1-badge ${race.status === 'completed' ? 'badge-completed' : 'badge-upcoming'}`} 
+                     style={race.status === 'completed' ? { backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' } : { backgroundColor: 'var(--f1-red)', color: 'white' }}>
                   {race.status}
                 </div>
               </div>
@@ -138,15 +140,15 @@ const Dashboard = () => {
         </section>
 
         {/* Top 5 Standings */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-l-4 border-f1-red pl-4">
-            <h4 className="text-lg font-black italic uppercase italic">Standings Leaders</h4>
-            <button className="text-[10px] font-bold uppercase tracking-[0.2em] text-f1-red hover:underline flex items-center gap-1">
+        <section className="section-container">
+          <div className="section-header">
+            <h4 className="section-title">Standings Leaders</h4>
+            <button className="full-results-btn">
               Full Results <ChevronRight className="w-3 h-3" />
             </button>
           </div>
           <div className="f1-card overflow-hidden">
-            <table className="w-full text-left">
+            <table className="table-container">
               <thead className="f1-table-header">
                 <tr>
                   <th className="px-4 py-3">Pos</th>
@@ -158,15 +160,15 @@ const Dashboard = () => {
               <tbody>
                 {standings.map((driver, i) => (
                   <tr key={i} className="f1-table-row group">
-                    <td className="px-4 py-4 text-sm font-black italic">{driver.position}</td>
-                    <td className="px-4 py-4">
+                    <td className="table-cell" style={{ fontSize: '0.875rem', fontWeight: 900, fontStyle: 'italic' }}>{driver.position}</td>
+                    <td className="table-cell">
                       <div className="flex items-center gap-2">
-                        <div className="w-1 h-3 rounded-full opacity-60 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: getTeamColor(driver.team) }}></div>
-                        <span className="text-sm font-bold uppercase italic group-hover:text-white transition-colors">{driver.name}</span>
+                        <div className="team-badge-line" style={{ backgroundColor: getTeamColor(driver.team) }}></div>
+                        <span className="driver-name">{driver.name}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-[10px] font-bold uppercase tracking-tight" style={{ color: getTeamColor(driver.team) }}>{driver.team}</td>
-                    <td className="px-4 py-4 text-sm font-black text-right italic">{driver.points}</td>
+                    <td className="table-cell" style={{ fontSize: '10px', fontWeight: 700, uppercase: 'true', letterSpacing: 'tight', color: getTeamColor(driver.team) }}>{driver.team}</td>
+                    <td className="table-cell" style={{ fontSize: '0.875rem', fontWeight: 900, textAlign: 'right', fontStyle: 'italic' }}>{driver.points}</td>
                   </tr>
                 ))}
               </tbody>
